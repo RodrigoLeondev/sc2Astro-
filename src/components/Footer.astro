@@ -1,0 +1,74 @@
+---
+import styles from "../components/styles/Footer.module.css";
+import { Facebook, Instagram, Linkedin, Mail, Phone } from "lucide-astro";
+---
+
+<footer class={styles.footer}>
+  <div class={styles.footerContent}>
+    <div class={styles.brandSection}>
+      <div class={styles.brand}>
+        <img src="/src/assets/logo.webp" class={styles.logo} alt="Logo" />
+        <span>SC2 Service Center Solutions</span>
+      </div>
+      <p class={styles.description}>
+        Reparación profesional de equipos electrónicos.
+      </p>
+    </div>
+
+    <div class={styles.contactSection}>
+      <h3>Contacto</h3>
+      <div class={styles.contactInfo}>
+        <p class={styles.contactItem}>
+          <Phone size={18} />
+          +52 55 1234 5678
+        </p>
+        <p class={styles.contactItem}>
+          <Mail size={18} />
+          contacto@sc2.com
+        </p>
+      </div>
+    </div>
+
+    <div class={styles.socialSection}>
+      <h3>Sígueme</h3>
+      <div class={styles.socialLinks}>
+        <a
+          href="https://facebook.com/"
+          class={styles.socialLink}
+          target="_blank"
+          aria-label="Facebook"
+        >
+          <Facebook size={20} />
+        </a>
+        <a
+          href="https://instagram.com/"
+          class={styles.socialLink}
+          target="_blank"
+          aria-label="Instagram"
+        >
+          <Instagram size={20} />
+        </a>
+        <a
+          href="https://linkedin.com/in/"
+          class={styles.socialLink}
+          target="_blank"
+          aria-label="LinkedIn"
+        >
+          <Linkedin size={20} />
+        </a>
+        <a
+          href="mailto:contacto@sc2.com"
+          class={styles.socialLink}
+          aria-label="Email"
+        >
+          <Mail size={20} />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class={styles.footerBottom}>
+    <p>© 2025 SC2 Service Center Solutions. Todos los derechos reservados.</p>
+    <a href="#" class={styles.privacyLink}>Aviso de Privacidad</a>
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+---
+import InsuranceCard from "./ui/InsuranceCard.astro";
+import { Shield } from "lucide-astro";
+import styles from "./styles/Partners.module.css";
+import SectionTitle from "./ui/SectionTitle.astro";
+
+const insuranceCompanies = [
+  { name: "AIG" },
+  { name: "AXA" },
+  { name: "MetLife" },
+  { name: "Zurich" },
+  { name: "Mapfre" },
+  { name: "Allianz" },
+];
+---
+
+<section id="partners" class={styles.partnersSection}>
+  <div class={styles.container}>
+    <SectionTitle
+      icon={Shield}
+      title="Trabajamos con las Principales "
+      highlight=" Aseguradoras"
+      subtitle="Centro de servicio autorizado por las compañías de seguros más importantes."
+      alignment="center"
+    />
+
+    <div class={styles.insuranceGrid}>
+      {
+        insuranceCompanies.map((company) => (
+          <InsuranceCard name={company.name} />
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import ButtonSection from "./ui/ButtonSection.astro";
+import styles from "./styles/HeroSection.module.css";
+import CardAbout from "./ui/CardAbout.astro";
+
+const heroButtons = [
+  {
+    text: "Solicita tu reparación",
+    href: "#contact",
+    variant: "primary" as const,
+  },
+  {
+    text: "Ver Servicios",
+    href: "#services",
+    variant: "secondary" as const,
+  },
+];
+---
+
+<section class={styles.heroSection}>
+  <div class={styles.container}>
+    <div class={styles.premium}>
+      <p>⭐ Servicio PREMIUM de confianza</p>
+    </div>
+    <h1 class={styles.title}>Reparación Profesional de Equipos Electrónicos</h1>
+    <p class={styles.subtitle}>
+      Expertos certificados con más de 10 años de experiencia. Trabajamos con
+      las principales aseguradoras para brindarte el mejor servicio.
+    </p>
+    <div class={styles.cardsContainer}>
+      <CardAbout title="100%" subtitle="Garantizado" iconName="warranty" />
+      <CardAbout title="24-48 hrs" subtitle="Entrega" iconName="clock" />
+      <CardAbout title="5 ⭐" subtitle="Ratting Google" iconName="star" />
+    </div>
+    <ButtonSection buttons={heroButtons} alignment="center" />
+  </div>
+</section>

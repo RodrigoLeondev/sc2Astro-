@@ -1,0 +1,78 @@
+---
+import styles from "../components/styles/Header.module.css";
+---
+
+<header class={styles.header}>
+  <div class={styles.brand}>
+    <img src="/src/assets/logo.webp" class={styles.logo} />
+    Service Center Solutions
+  </div>
+
+  <nav class={styles.nav}>
+    <a href="#/" class={styles.link}>Inicio</a>
+    <a href="#services" class={styles.link}>Servicios</a>
+    <a href="#partners" class={styles.link}>Aseguradoras</a>
+    <a href="#rating" class={styles.link}>Testimonios</a>
+    <a href="#contact" class={styles.linkButton}>Contacto</a>
+  </nav>
+
+  <button class={styles.menuToggle} id="menuToggle" aria-label="Menú">
+    <span class={styles.hamburger}></span>
+    <span class={styles.hamburger}></span>
+    <span class={styles.hamburger}></span>
+  </button>
+
+  <div class={styles.mobileMenu} id="mobileMenu">
+    <nav class={styles.mobileNav}>
+      <a href="#/" class={styles.mobileLink}>inicio</a>
+      <a href="#services" class={styles.mobileLink}>Servicios</a>
+      <a href="#partners" class={styles.mobileLink}>Aseguradoras</a>
+      <a href="#rating" class={styles.mobileLink}>Testimonios</a>
+      <a href="#contact" class={styles.mobileLinkButton}>Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    if (menuToggle && mobileMenu) {
+      let isOpen = false;
+
+      menuToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        isOpen = !isOpen;
+
+        menuToggle.classList.toggle("open");
+
+        if (isOpen) {
+          mobileMenu.style.display = "block";
+          mobileMenu.style.maxHeight = "400px";
+          console.log("Menu opened");
+        } else {
+          mobileMenu.style.maxHeight = "0";
+          setTimeout(() => {
+            mobileMenu.style.display = "none";
+          }, 300);
+          console.log("Menu closed");
+        }
+      });
+
+      const mobileLinks = mobileMenu.querySelectorAll("a");
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          isOpen = false;
+          menuToggle.classList.remove("open");
+          mobileMenu.style.maxHeight = "0";
+          setTimeout(() => {
+            mobileMenu.style.display = "none";
+          }, 300);
+        });
+      });
+    } else {
+      console.log("Elements not found:", { menuToggle, mobileMenu });
+    }
+  });
+</script>

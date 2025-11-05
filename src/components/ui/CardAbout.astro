@@ -1,0 +1,100 @@
+---
+import {
+  Shield,
+  BookOpen,
+  Users,
+  Leaf,
+  Award,
+  Target,
+  Timer,
+  Star,
+} from "lucide-astro";
+
+export interface Props {
+  title: string;
+  subtitle: string;
+  iconName?:
+    | "shield"
+    | "book-open"
+    | "users"
+    | "leaf"
+    | "award"
+    | "target"
+    | "star"
+    | "clock"
+    | "warranty";
+  iconColor?: string;
+}
+
+const { title, subtitle, iconName, iconColor = "#3c83f6" } = Astro.props;
+
+const iconMap = {
+  shield: Shield,
+  "book-open": BookOpen,
+  users: Users,
+  leaf: Leaf,
+  award: Award,
+  target: Target,
+  clock: Timer,
+  star: Star,
+  warranty: Award,
+};
+
+const IconComponent = iconName ? iconMap[iconName] : Award;
+---
+
+<div class="card">
+  {
+    iconName && (
+      <div class="iconContainer">
+        <IconComponent
+          size={28}
+          stroke={iconColor}
+          strokeWidth={2}
+          fill="none"
+        />
+      </div>
+    )
+  }
+  <h2>{title}</h2>
+  <p>{subtitle}</p>
+</div>
+
+<style>
+  .card {
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+    background-color: transparent;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+  }
+
+  .iconContainer {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(60, 131, 246, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+
+  .card p {
+    color: #6b7280;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+</style>

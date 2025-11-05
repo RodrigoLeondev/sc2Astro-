@@ -1,0 +1,56 @@
+---
+import { Wrench } from "lucide-astro";
+import styles from "./styles/Services.module.css";
+import CardAbout from "./ui/CardAbout.astro";
+import CardServices from "./ui/CardServices.astro";
+import SectionTitle from "./ui/SectionTitle.astro";
+---
+
+<section id="services" class={styles.servicesSection}>
+  <SectionTitle
+    icon={Wrench}
+    title="Reparamos Todo Tipo de "
+    subtitle="Servicio profesional con garantía. Utilizamos repuestos originales y herramientas de última generación."
+    alignment="center"
+    highlight="Equipos Electrónicos"
+  />
+
+  <div class={styles.cardsContainer}>
+    <CardServices
+      title="Celulares"
+      description="Reparación de pantallas, baterías, cámaras y más. Todas las marcas."
+      iconName="smarthphone"
+    />
+    <CardServices
+      title="Laptops"
+      description="Diagnóstico completo, cambio de componentes y optimización de rendimiento."
+      iconName="laptop"
+    />
+    <CardServices
+      title="Tablets"
+      description="Reparación de pantallas táctiles, puertos de carga y actualizaciones de software."
+      iconName="tablet"
+    />
+    <CardServices
+      title="Televisores"
+      description="Cambio de tiras led y componentes internos."
+      iconName="tv"
+    />
+    <CardServices
+      title="Consolas de videojuegos"
+      description="Mantenimiento preventivo, limpieza profunda y mejoras de hardware."
+      iconName="videogame"
+    />
+    <CardServices
+      title="Impresoras"
+      description="Reparación de cabezales, rodillos y mantenimiento general."
+      iconName="printer"
+    />
+  </div>
+  <div class={styles.cardsAboutContainer}>
+    <CardAbout title="10 +" subtitle="Años de experiencia" />
+    <CardAbout title="5000 +" subtitle="Reparaciones realizadas" />
+    <CardAbout title="98%" subtitle="Tasa de éxito" />
+    <CardAbout title="100%" subtitle="Confiable y con Garantía" />
+  </div>
+</section>

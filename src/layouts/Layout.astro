@@ -1,0 +1,137 @@
+---
+import ButtonTop from "@components/ui/ButtonTop.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import ButtonWhatsApp from "@components/ui/ButtonWhatsApp.astro";
+import logo from "../assets/logo.webp";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Service Center Solutions" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/webp" href={logo.src} />
+    <title>Service Center Solutions</title>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <ButtonTop />
+    <ButtonWhatsApp
+      phoneNumber="+525555551234"
+      message="¡Hola! Me gustaría obtener más información sobre sus servicios."
+    />
+  </body>
+</html>
+
+<style is:global>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    line-height: 1.6;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+
+  @media (max-width: 1024px) {
+    html {
+      font-size: 15px;
+    }
+
+    section[id] {
+      scroll-margin-top: 70px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    html {
+      font-size: 14px;
+    }
+
+    body {
+      line-height: 1.5;
+    }
+
+    main {
+      padding: 0;
+    }
+
+    section[id] {
+      scroll-margin-top: 60px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    html {
+      font-size: 14px;
+    }
+
+    section[id] {
+      scroll-margin-top: 50px;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import { ChevronUp } from "lucide-astro";
+---
+
+<button id="backToTop" class="backToTop" aria-label="Volver arriba">
+  <ChevronUp size={24} />
+</button>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const backToTopButton = document.getElementById("backToTop");
+
+    if (!backToTopButton) return;
+
+    function toggleBackToTopButton() {
+      if (!backToTopButton) return;
+      if (window.scrollY > 300) {
+        backToTopButton.classList.add("show");
+      } else {
+        backToTopButton.classList.remove("show");
+      }
+    }
+
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+
+    window.addEventListener("scroll", toggleBackToTopButton);
+    backToTopButton.addEventListener("click", scrollToTop);
+
+    toggleBackToTopButton();
+  });
+</script>
+
+<style>
+  .backToTop {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    background-color: #3c83f6;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(60, 131, 246, 0.3);
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    z-index: 1000;
+  }
+
+  .backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .backToTop:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(60, 131, 246, 0.4);
+  }
+
+  .backToTop:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .backToTop {
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 45px;
+      height: 45px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .backToTop {
+      bottom: 1rem;
+      right: 1rem;
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>

@@ -1,0 +1,197 @@
+---
+import { UserStar } from "lucide-astro";
+import styles from "./styles/Testimonials.module.css";
+import SectionTitle from "./ui/SectionTitle.astro";
+import TestimonialsCard from "./ui/TestimonialsCard.astro";
+
+const testimonials = [
+  {
+    review:
+      "Servicio premium de verdad. Repararon mi iPhone con repuestos originales y tiene garantía. Totalmente satisfecha.",
+    author: "Ana Martínez",
+    date: "Hace 3 semanas",
+    rating: 5,
+  },
+  {
+    review:
+      "Profesionales y rápidos. Me ayudaron con el reclamo a la aseguradora y mi tablet quedó como nueva.",
+    author: "Juan Carlos",
+    date: "Hace 1 mes",
+    rating: 5,
+  },
+  {
+    review:
+      "Excelente servicio. Repararon mi laptop en menos de 24 horas y quedó como nueva. El trato fue muy profesional.",
+    author: "María González",
+    date: "Hace 2 semanas",
+    rating: 5,
+  },
+  {
+    review:
+      "Muy recomendable. El proceso con la aseguradora fue muy sencillo y no tuve que pagar nada de mi bolsillo.",
+    author: "Carlos Rodríguez",
+    date: "Hace 1 mes",
+    rating: 5,
+  },
+];
+---
+
+<section id="rating" class={styles.testimonialsSection}>
+  <div class={styles.container}>
+    <SectionTitle
+      icon={UserStar}
+      title="Lo que dicen nuestros "
+      highlight="Clientes"
+      subtitle="Cientos de clientes satisfechos confían en nuestro servicio"
+      alignment="center"
+    />
+
+    <div class={styles.ratingBadge}>
+      <span class={styles.google}>Google</span>
+      <span class={styles.stars}>⭐⭐⭐⭐⭐</span>
+      <span class={styles.rating}>4.9</span>
+      <span class={styles.reviews}>/ 5 (287 reseñas)</span>
+    </div>
+
+    <div class="swiper testimonialsSwiper">
+      <div class="swiper-wrapper">
+        {
+          testimonials.map((testimonial) => (
+            <div class="swiper-slide">
+              <TestimonialsCard {...testimonial} />
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <a
+      href="https://www.google.com/search?q=techrepair+reviews"
+      class={styles.link}
+      target="_blank"
+    >
+      Ver todas las reseñas en Google →
+    </a>
+  </div>
+</section>
+
+<script>
+  import Swiper from "swiper";
+  import { Navigation, Pagination, Autoplay } from "swiper/modules";
+  import "swiper/css";
+  import "swiper/css/navigation";
+  import "swiper/css/pagination";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    new Swiper(".testimonialsSwiper", {
+      modules: [Navigation, Pagination, Autoplay],
+      slidesPerView: 1,
+      spaceBetween: 30,
+      loop: true,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+      },
+    });
+  });
+</script>
+
+<style>
+  .testimonialsSwiper {
+    padding: 2rem 0 3rem;
+    position: relative;
+    margin: 0 4rem;
+  }
+
+  .swiper-slide {
+    height: auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Personalizar botones de navegación - Fuera de las cards */
+  :global(.swiper-button-next),
+  :global(.swiper-button-prev) {
+    color: #3c83f6;
+    background: #ffffff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  :global(.swiper-button-next:after),
+  :global(.swiper-button-prev:after) {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+
+  :global(.swiper-button-next) {
+    right: -60px;
+  }
+
+  :global(.swiper-button-prev) {
+    left: -60px;
+  }
+
+  :global(.swiper-button-next:hover),
+  :global(.swiper-button-prev:hover) {
+    background: #3c83f6;
+    color: #ffffff;
+    transform: scale(1.1);
+  }
+
+  :global(.swiper-pagination-bullet-active) {
+    background: #3c83f6;
+  }
+
+  @media (max-width: 1200px) {
+    .testimonialsSwiper {
+      margin: 0 2rem;
+    }
+
+    :global(.swiper-button-next) {
+      right: -35px;
+    }
+
+    :global(.swiper-button-prev) {
+      left: -35px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .testimonialsSwiper {
+      padding: 2rem 0 3rem;
+      margin: 0;
+    }
+
+    :global(.swiper-button-next),
+    :global(.swiper-button-prev) {
+      display: none;
+    }
+  }
+</style>

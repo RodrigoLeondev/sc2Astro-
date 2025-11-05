@@ -1,0 +1,52 @@
+---
+import styles from "./styles/Contact.module.css";
+import SectionTitle from "./ui/SectionTitle.astro";
+import ContactCard from "./ui/ContactCard.astro";
+import MapLeaflet from "./ui/MapLeaflet.astro";
+import { Mail, MapPin, PhoneCall, Pin, Watch } from "lucide-astro";
+---
+
+<section id="contact" class={styles.contactSection}>
+  <div class={styles.container}>
+    <SectionTitle
+      icon={MapPin}
+      title="Visitanos en nuestro "
+      highlight="Centro de Servicio"
+      alignment="center"
+    />
+  </div>
+  <div class={styles.contactContent}>
+    <div class={styles.mapColumn}>
+      <MapLeaflet
+        latitude={19.362070222788578}
+        longitude={-99.121552103547}
+        zoom={16}
+        markerText="Sc2 - Service Center Solutions"
+        googleMapsUrl="https://www.google.com/maps/place/Service+Center+Solutions/@19.3618678,-99.124127,17z/data=!3m1!4b1!4m6!3m5!1s0x85d1ffb855057a07:0x461fa0fbc4602b1f!8m2!3d19.3618678!4d-99.1215521!16s%2Fg%2F11h7b4_310?entry=ttu&g_ep=EgoyMDI1MTEwMi4wIKXMDSoASAFQAw%3D%3D"
+      />
+    </div>
+    <div class={styles.infoColumn}>
+      <h3>Información de Contacto</h3>
+      <ContactCard
+        icon={Pin}
+        label="Dirección"
+        content="Atanasio G. Sarabia 1112 loc. E, Heéroes de Churubusco, Iztapalapa, CDMX"
+      />
+      <ContactCard
+        icon={PhoneCall}
+        label="Teléfono"
+        content="+52 (55) 5555-1234"
+      />
+      <ContactCard
+        icon={Mail}
+        label="Correo Electrónico"
+        content="contacto@sc2.com"
+      />
+      <ContactCard
+        icon={Watch}
+        label="Horario"
+        content="Lunes a Viernes: 9:00 AM - 7:00 PM\nSábados: 10:00 AM - 3:00 PM\nDomingos: Cerrado"
+      />
+    </div>
+  </div>
+</section>

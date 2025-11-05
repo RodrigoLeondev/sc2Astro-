@@ -1,0 +1,110 @@
+---
+import { MessageCircle } from "lucide-astro";
+
+export interface Props {
+  phoneNumber: string;
+  message?: string;
+}
+
+const {
+  phoneNumber,
+  message = "Hola, me gustaría obtener más información sobre sus servicios.",
+} = Astro.props;
+
+const cleanPhone = phoneNumber.replace(/[\s\-\(\)]/g, "");
+
+const encodedMessage = encodeURIComponent(message);
+
+const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
+---
+
+<a
+  href={whatsappUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  id="whatsappButton"
+  class="whatsappButton"
+  aria-label="Contactar por WhatsApp"
+>
+  <MessageCircle size={24} />
+</a>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const whatsappButton = document.getElementById("whatsappButton");
+
+    if (!whatsappButton) return;
+
+    function toggleWhatsAppButton() {
+      if (!whatsappButton) return;
+      if (window.scrollY > 300) {
+        whatsappButton.classList.add("show");
+      } else {
+        whatsappButton.classList.remove("show");
+      }
+    }
+
+    window.addEventListener("scroll", toggleWhatsAppButton);
+
+    toggleWhatsAppButton();
+  });
+</script>
+
+<style>
+  .whatsappButton {
+    position: fixed;
+    bottom: 2rem;
+    right: 7rem;
+    width: 50px;
+    height: 50px;
+    background-color: #25d366;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    z-index: 1000;
+    text-decoration: none;
+  }
+
+  .whatsappButton.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .whatsappButton:hover {
+    background-color: #20ba5a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+  }
+
+  .whatsappButton:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .whatsappButton {
+      bottom: 1.5rem;
+      right: 6rem;
+      width: 45px;
+      height: 45px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .whatsappButton {
+      bottom: 1rem;
+      right: 5rem;
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>

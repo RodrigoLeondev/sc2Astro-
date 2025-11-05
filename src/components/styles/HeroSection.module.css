@@ -1,0 +1,79 @@
+.heroSection {
+  padding: 6rem 2rem;
+  background: linear-gradient(
+      rgba(240, 244, 248, 0.95),
+      rgba(240, 244, 248, 0.95)
+    ),
+    url("../../assets/repair.webp") center/cover no-repeat;
+  text-align: left;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  max-width: 1024px;
+  margin: 0 auto;
+  margin-top: 1rem;
+}
+
+.cardsContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2.5rem;
+  max-width: 900px;
+}
+
+.premium {
+  background-color: rgba(255, 140, 0, 0.1);
+  padding: 0.5rem 1.5rem;
+  border-radius: 2rem;
+  width: fit-content;
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.premium p {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 0;
+  color: #ff8c00;
+}
+
+.title {
+  font-size: 3.5rem;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #6b7280;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+  max-width: 650px;
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 4rem 1rem;
+  }
+
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .cardsContainer {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

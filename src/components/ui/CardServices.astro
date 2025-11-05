@@ -1,0 +1,100 @@
+---
+import {
+  Gamepad2,
+  LaptopMinimalCheck,
+  PrinterCheck,
+  Smartphone,
+  Tablet,
+  Tv2,
+} from "lucide-astro";
+
+export interface Props {
+  title: string;
+  description?: string;
+  iconName:
+    | "smarthphone"
+    | "laptop"
+    | "tv"
+    | "printer"
+    | "videogame"
+    | "tablet";
+  iconColor?: string;
+}
+
+const { title, description, iconName, iconColor = "#3c83f6" } = Astro.props;
+
+const iconMap = {
+  smarthphone: Smartphone,
+  laptop: LaptopMinimalCheck,
+  tv: Tv2,
+  printer: PrinterCheck,
+  videogame: Gamepad2,
+  tablet: Tablet,
+};
+
+const IconComponent = iconMap[iconName];
+---
+
+<div class="card">
+  <div class="iconContainer">
+    <IconComponent size={28} stroke={iconColor} strokeWidth={2} fill="none" />
+  </div>
+  <div class="content">
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
+</div>
+
+<style>
+  .card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-bottom: 1rem;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .iconContainer {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(60, 131, 246, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #3c83f6;
+    font-weight: 600;
+  }
+
+  .card p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+  }
+</style>

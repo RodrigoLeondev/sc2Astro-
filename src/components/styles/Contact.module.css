@@ -1,0 +1,131 @@
+.contactSection {
+  padding: 6rem 2rem;
+  background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.title {
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.highlight {
+  color: #3c83f6;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #6b7280;
+  margin-bottom: 4rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.contactContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 1400px;
+  margin: 3rem auto 0;
+  padding: 0 2rem;
+}
+
+.mapColumn {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 600px;
+  min-height: 600px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.infoColumn {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  height: 600px;
+  min-height: 600px;
+}
+
+.infoColumn h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 1rem 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .contactContent {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .mapColumn {
+    height: 450px;
+    min-height: 450px;
+  }
+
+  .infoColumn {
+    padding: 2rem;
+    height: auto;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .contactSection {
+    padding: 4rem 1rem;
+  }
+
+  .contactContent {
+    padding: 0 1rem;
+    margin: 2rem auto 0;
+  }
+
+  .mapColumn {
+    height: 350px;
+    min-height: 350px;
+  }
+
+  .infoColumn {
+    padding: 1.5rem;
+    gap: 1.5rem;
+    height: auto;
+    min-height: auto;
+  }
+
+  .infoColumn h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mapColumn {
+    height: 300px;
+    min-height: 300px;
+  }
+
+  .infoColumn {
+    padding: 1.25rem;
+  }
+
+  .infoColumn h3 {
+    font-size: 1.3rem;
+  }
+}

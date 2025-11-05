@@ -1,0 +1,95 @@
+---
+export interface Props {
+  icon: any;
+  label: string;
+  content: string;
+  linkHref?: string;
+}
+
+const { icon: Icon, label, content } = Astro.props;
+---
+
+<div class="contactItem">
+  <div class="iconBox">
+    <Icon size={24} />
+  </div>
+  <div class="contactContent">
+    <h4 class="contactLabel">{label}</h4>
+
+    <p class="contactText">{content}</p>
+  </div>
+</div>
+
+<style>
+  .contactItem {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .iconBox {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgba(60, 131, 246, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3c83f6;
+  }
+
+  .contactContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .contactLabel {
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .contactText {
+    color: #6b7280;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  .contactLink {
+    color: #3c83f6;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+  }
+
+  .contactLink:hover {
+    color: #2563eb;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .contactItem {
+      gap: 1rem;
+    }
+
+    .iconBox {
+      width: 44px;
+      height: 44px;
+    }
+
+    .contactLabel {
+      font-size: 0.95rem;
+    }
+
+    .contactText,
+    .contactLink {
+      font-size: 0.9rem;
+    }
+  }
+</style>

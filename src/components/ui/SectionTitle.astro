@@ -1,0 +1,144 @@
+---
+export interface Props {
+  badge?: string;
+  title: string;
+  highlight?: string;
+  subtitle?: string;
+  alignment?: "left" | "center";
+  icon?: any;
+}
+
+const {
+  badge,
+  title,
+  highlight,
+  subtitle,
+  alignment = "center",
+  icon: Icon,
+} = Astro.props;
+---
+
+<div class={`header ${alignment}`}>
+  {
+    Icon && (
+      <div class="iconWrapper">
+        <Icon size={40} />
+      </div>
+    )
+  }
+
+  {badge && <p class="badge">{badge}</p>}
+
+  <h2 class="title">
+    {title}{highlight && <span class="highlight">{highlight}</span>}
+  </h2>
+
+  {subtitle && <p class="subtitle">{subtitle}</p>}
+</div>
+
+<style>
+  .header {
+    margin-bottom: 3rem;
+  }
+
+  .header.center {
+    text-align: center;
+  }
+
+  .header.left {
+    text-align: left;
+  }
+
+  .iconWrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background-color: rgba(60, 131, 246, 0.1);
+    border-radius: 50%;
+    margin: 0 auto 2rem;
+    color: #3c83f6;
+  }
+
+  .badge {
+    color: #3c83f6;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .highlight {
+    color: #3c83f6;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: #6b7280;
+    max-width: 700px;
+    line-height: 1.6;
+  }
+
+  .center .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 1024px) {
+    .title {
+      font-size: 2.2rem;
+    }
+
+    .iconWrapper {
+      width: 70px;
+      height: 70px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header {
+      margin-bottom: 2rem;
+    }
+
+    .iconWrapper {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 1.5rem;
+    }
+
+    .title {
+      font-size: 1.8rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      max-width: 100%;
+      padding: 0 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .iconWrapper {
+      width: 50px;
+      height: 50px;
+    }
+
+    .title {
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+    }
+  }
+</style>
